@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catch the Gifts</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    canvas {
+      background: #ffeaa7;
+      border: 3px solid #fff;
+      display: block;
+    }
+#controls, #startControls {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+#controls { display: none; } /* hidden until game ends */
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7675;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #d63031;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+  <div id="startControls">
+  <button onclick="startGame()">Start ▶</button>
+  <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+</div>
+
+  <div id="controls">
+    <button onclick="restartGame()">Restart 🔄</button>
+    <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let basket = { x: 160, y: 550, w: 80, h: 20, speed: 25 };
+    let gifts = [];
+    let score = 0;
+    let missed = 0;
+    let gameOver = false;
+
+    function drawBasket() {
+      ctx.fillStyle = "#2d3436";
+      ctx.fillRect(basket.x, basket.y, basket.w, basket.h);
+    }
+
+    function drawGifts() {
+      for (let gift of gifts) {
+        ctx.fillStyle = gift.color;
+        ctx.fillRect(gift.x, gift.y, gift.size, gift.size);
+      }
+    }
+
+    function updateGifts() {
+      for (let i = gifts.length - 1; i >= 0; i--) {
+        let gift = gifts[i];
+        gift.y += gift.speed;
+
+        // caught gift
+        if (
+          gift.y + gift.size >= basket.y &&
+          gift.x + gift.size > basket.x &&
+          gift.x < basket.x + basket.w
+        ) {
+          score++;
+          gifts.splice(i, 1);
+        } 
+        // missed gift
+        else if (gift.y > canvas.height) {
+          missed++;
+          gifts.splice(i, 1);
+
+          if (missed >= 5) {
+            gameOver = true;
+          }
+        }
+      }
+
+      // spawn gifts less often (easy mode)
+      if (Math.random() < 0.01) {
+        gifts.push({
+          x: Math.random() * (canvas.width - 30),
+          y: -30,
+          size: 30,
+          speed: 1.5, // slow fall
+          color: "#" + Math.floor(Math.random() * 16777215).toString(16),
+        });
+      }
+    }
+
+    function drawScore() {
+      ctx.fillStyle = "black";
+      ctx.font = "20px Arial";
+      ctx.fillText("Score: " + score, 10, 30);
+      ctx.fillText("Missed: " + missed + " / 5", 10, 55);
+    }
+
+    function gameLoop() {
+      
+      if (!gameRunning) return;
+
+      if (gameOver) {
+        ctx.fillStyle = "black";
+        ctx.font = "28px Arial";
+        ctx.fillText("Game Over! Score: " + score, 90, 300);
+        document.getElementById("controls").style.display = "flex";
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      drawBasket();
+      drawGifts();
+      updateGifts();
+      drawScore();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.code === "ArrowLeft" && basket.x > 0) {
+        basket.x -= basket.speed;
+      }
+      if (e.code === "ArrowRight" && basket.x + basket.w < canvas.width) {
+        basket.x += basket.speed;
+      }
+    });
+
+    function restartGame() {
+      basket.x = 160;
+      gifts = [];
+      score = 0;
+      missed = 0;
+      gameOver = false;
+      document.getElementById("controls").style.display = "none";
+      gameLoop();
+    }
+
+ let gameRunning = false;
+
+function startGame() {
+  gameRunning = true;
+  document.getElementById("startControls").style.display = "none";
+  document.getElementById("controls").style.display = "none";
+  restartGame();
+}
+
+function stopGame() {
+  gameRunning = false;
+  ctx.fillStyle = "white";
+  ctx.font = "24px Arial";
+  ctx.fillText("Game Stopped!", 70, 250);
+  document.getElementById("controls").style.display = "flex";
+}
+
+  </script>
+</body>
+</html>

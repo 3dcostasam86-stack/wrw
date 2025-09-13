@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Game Menu</title>
+<style>
+:root{--g1:#4facfe;--g2:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g2));font-family:Segoe UI,Arial}
+.menu{width:min(840px,94vw);background:rgba(255,255,255,0.98);border-radius:16px;padding:26px;box-shadow:0 14px 40px rgba(0,0,0,.22)}
+h2{margin:6px 0;color:#ff6b6b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:12px;padding:14px;border:1px solid #eee;text-align:center;cursor:pointer}
+.card button{all:unset;display:block;padding:14px;border-radius:10px;background:linear-gradient(90deg,#4facfe,#ff6b6b);color:#fff;font-weight:800}
+.toprow{display:flex;justify-content:space-between;align-items:center}
+.back{background:#fff;padding:8px 12px;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="menu">
+<div class="toprow">
+<h2>Game Menu 🎮</h2>
+<div>
+<button class="back" onclick="location.href='index.html'">Back to Home 🏠</button>
+</div>
+</div>
+
+
+<div class="grid">
+<div class="card"><button onclick="location.href='audi-racing.html'">Audi Racing 🏎️</button></div>
+<div class="card"><button onclick="location.href='flappy-heart.html'">Flappy Heart ❤️</button></div>
+<div class="card"><button onclick="location.href='catch-gift.html'">Catch the Gift 🎁</button></div>
+<div class="card"><button onclick="location.href='memory-match.html'">Memory Match 🧠</button></div>
+<div class="card"><button onclick="location.href='love-Horse.html'">Love Horse💕</button></div>
+<div class="card"><button onclick="location.href='pop-balloons.html'">Pop the Balloons 🎈</button></div>
+</div>
+
+
+<p style="margin-top:16px;color:#666">Each game has live scoring, restart, and a back-to-menu button.</p>
+</div>
+</body>
+</html>

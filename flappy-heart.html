@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Heart (Ultra Easy)</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #87ceeb;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    canvas {
+      background: #4facfe;
+      border: 3px solid white;
+      display: block;
+    }
+#controls, #startControls {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+#controls { display: none; 
+}
+    
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4facfe;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #ff6b6b;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="400" height="600"></canvas>
+  
+  <div id="startControls">
+  <button onclick="startGame()">Start ▶</button>
+  <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+</div>
+
+  <div id="controls">
+    <button onclick="restartGame()">Restart 🔄</button>
+    <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let heart = { x: 80, y: 250, w: 30, h: 30, gravity: 0.3, lift: -8, velocity: 0 };
+    let pipes = [];
+    let score = 0;
+    let gameOver = false;
+
+    function drawHeart() {
+      ctx.fillStyle = "red";
+      ctx.fillRect(heart.x, heart.y, heart.w, heart.h);
+      ctx.fillStyle = "white";
+      ctx.fillText("❤", heart.x + 5, heart.y + 20);
+    }
+
+    function drawPipes() {
+      ctx.fillStyle = "green";
+      for (let pipe of pipes) {
+        ctx.fillRect(pipe.x, 0, pipe.w, pipe.top);
+        ctx.fillRect(pipe.x, pipe.bottom, pipe.w, canvas.height - pipe.bottom);
+      }
+    }
+
+    function updatePipes() {
+      for (let pipe of pipes) {
+        pipe.x -= 1.2; // very slow
+      }
+      if (pipes.length && pipes[0].x + pipes[0].w < 0) {
+        pipes.shift();
+        score++;
+      }
+      if (Math.random() < 0.01) { // fewer pipes
+        let gap = 250; // HUGE gap
+        let top = Math.random() * (canvas.height - gap - 200) + 50;
+        let bottom = top + gap;
+        pipes.push({ x: canvas.width, w: 60, top: top, bottom: bottom });
+      }
+    }
+
+    function checkCollision() {
+      if (heart.y + heart.h > canvas.height || heart.y < 0) {
+        gameOver = true;
+      }
+      for (let pipe of pipes) {
+        if (
+          heart.x < pipe.x + pipe.w &&
+          heart.x + heart.w > pipe.x &&
+          (heart.y < pipe.top || heart.y + heart.h > pipe.bottom)
+        ) {
+          gameOver = true;
+        }
+      }
+    }
+
+    function drawScore() {
+      ctx.fillStyle = "white";
+      ctx.font = "20px Arial";
+      ctx.fillText("Score: " + score, 10, 30);
+    }
+
+    function gameLoop() {
+    if (!gameRunning) return;
+    
+ 
+      if (gameOver) {
+        ctx.fillStyle = "white";
+        ctx.font = "28px Arial";
+        ctx.fillText("Game Over! Score: " + score, 100, 300);
+        document.getElementById("controls").style.display = "flex";
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // heart physics
+      heart.velocity += heart.gravity;
+      heart.y += heart.velocity;
+
+      drawHeart();
+      drawPipes();
+      updatePipes();
+      checkCollision();
+      drawScore();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.code === "Space") {
+        heart.velocity = heart.lift; // jump
+      }
+    });
+
+    function restartGame() {
+      heart.y = 250;
+      heart.velocity = 0;
+      pipes = [];
+      score = 0;
+      gameOver = false;
+      document.getElementById("controls").style.display = "none";
+      gameLoop();
+    }
+
+    function startGame() {
+  gameRunning = true;
+  document.getElementById("startControls").style.display = "none";
+  document.getElementById("controls").style.display = "none";
+  restartGame();
+}
+
+function stopGame() {
+  gameRunning = false;
+  ctx.fillStyle = "white";
+  ctx.font = "24px Arial";
+  ctx.fillText("Game Stopped!", 70, 250);
+  document.getElementById("controls").style.display = "flex";
+}
+
+    let gameRunning = false;
+  </script>
+</body>
+</html>
+

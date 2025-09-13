@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Quiz 💕</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+      text-align: center;
+    }
+    .quiz-container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff758c;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options button:hover {
+      background: #ff4e63;
+    }
+    .hidden {
+      display: none;
+    }
+    .result {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+    .score {
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+    button#backHome {
+      background: #4CAF50;
+      margin-top: 20px;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2 id="question">Question text</h2>
+    <div class="score" id="score">Score: 0</div>
+    <div class="options" id="options"></div>
+    <div class="result hidden" id="result"></div>
+    <button id="nextBtn" class="hidden">Next ➡️</button>
+    <button id="backHome" class="hidden" onclick="window.location.href='index.html'">🏠 Back to Home</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Whats my nickname you call me?",
+        options: ["Horse 🐴", "Tiger 🐯", "Lion 🦁"],
+        answer: "Horse 🐴"
+      },
+      {
+        question: "Whose more hotter",
+        options: ["Raquel", "Raquel", "Raquel"],
+        answer: "Raquel"
+      },
+      {
+        question: "How much do I love you?",
+        options: ["A little", "Medium", "1 ÷ 0"],
+        answer: "1 ÷ 0"
+      },
+      {
+        question: "Who is funnier?",
+        options: ["Jenson", "Raquel", "Both"],
+        answer: "Jenson"
+      },
+      {
+        question: "whos more bi?",
+        options: ["Jenson", "raquel", "Both"],
+        answer: "raquel"
+      },
+      {
+        question: "What’s your nickname I call you?",
+        options: ["Gorila 🦍", "Kitty 🐱", "Panda 🐼"],
+        answer: "Gorila 🦍"
+      },
+      {
+        question: "Who says 'I love you' more?",
+        options: ["Me", "You", "Equal"],
+        answer: "Equal"
+      },
+      {
+        question: "Whats a Better Game?",
+        options: ["brawl Stars", "Roblox 🚙", "Sex 🏎️"],
+        answer: "brawl Stars"
+      },
+      {
+        question: "What’s our favorite color together?",
+        options: ["Blue 💙", "Red ❤️", "Black 🖤"],
+        answer: "Blue 💙"
+      },
+      {
+        question: "Will You MArry me NOw?!?!?!?!?",
+        options: ["Yes 💍", "Maybe", "No"],
+        answer: "Yes 💍"
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = questions[currentQ];
+      document.getElementById("question").textContent = q.question;
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsDiv.appendChild(btn);
+      });
+      document.getElementById("result").classList.add("hidden");
+      document.getElementById("nextBtn").classList.add("hidden");
+    }
+
+    function checkAnswer(selected) {
+      const resultDiv = document.getElementById("result");
+      if (selected === questions[currentQ].answer) {
+        resultDiv.textContent = "✅ Correct!";
+        resultDiv.style.color = "green";
+        document.getElementById("nextBtn").classList.remove("hidden");
+        score++;
+        document.getElementById("score").textContent = "Score: " + score;
+      } else {
+        resultDiv.textContent = "❌ Think again and try again 😆";
+        resultDiv.style.color = "red";
+      }
+      resultDiv.classList.remove("hidden");
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentQ++;
+      if (currentQ < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("question").textContent = "🎉 You GOT ALL CORRECT HABHABHABAHA";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("result").textContent = "💌 Forever yours 🐴 | Final Score: " + score + "/" + questions.length;
+        document.getElementById("result").style.color = "purple";
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("backHome").classList.remove("hidden");
+      }
+    });
+
+    loadQuestion();
+
+    function checkAnswer(selected) {
+  const resultDiv = document.getElementById("result");
+  if (selected === questions[currentQ].answer) {
+    if (selected === "1 ÷ 0") {
+      resultDiv.innerHTML = `
+        ✅ Correct! <br><br>
+        Because in math, <b>1 ÷ 0</b> is undefined. 
+        But if you approach it as a <i>limit</i> (1 ÷ x as x → 0), 
+        the value tends toward <b>∞ (infinity)</b>. <br><br>
+       😍😍😍.
+      `;
+    } else {
+      resultDiv.textContent = "✅ Correct!";
+    }
+    resultDiv.style.color = "green";
+    document.getElementById("nextBtn").classList.remove("hidden");
+    score++;
+    document.getElementById("score").textContent = "Score: " + score;
+  } else {
+    resultDiv.textContent = "❌ Think again and try again 😆";
+    resultDiv.style.color = "red";
+  }
+  resultDiv.classList.remove("hidden");
+}
+
+  </script>
+</body>
+</html>

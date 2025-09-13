@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Horse</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+    canvas {
+      background: #fff5e1;
+      border: 3px solid #fff;
+      display: block;
+    }
+    #controls, #startControls {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+    #controls { display: none; } /* hidden until needed */
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #6c5ce7;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #341f97;
+    }
+  </style>
+</head>
+<body>
+  <h1>Love Horse 🐴❤️</h1>
+  <p id="score">Score: 0</p>
+  <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+  <div id="startControls">
+    <button onclick="startGame()">Start ▶</button>
+    <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+  </div>
+
+  <div id="controls">
+    <button onclick="restartGame()">Restart 🔄</button>
+    <button onclick="stopGame()">Stop ⏹</button>
+    <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const box = 20;
+    let horse, direction, heart, score, hoofs;
+    let gameInterval;
+    let gameRunning = false;
+
+    function initGame() {
+      horse = { x: 9 * box, y: 10 * box };
+      direction = null;
+      heart = {
+        x: Math.floor(Math.random() * 19) * box,
+        y: Math.floor(Math.random() * 19) * box,
+      };
+      hoofs = [];
+      score = 0;
+      document.getElementById("score").innerText = "Score: " + score;
+    }
+
+    document.addEventListener("keydown", e => {
+      if (!gameRunning) return; 
+      if (e.code === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
+      else if (e.code === "ArrowUp" && direction !== "DOWN") direction = "UP";
+      else if (e.code === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+      else if (e.code === "ArrowDown" && direction !== "UP") direction = "DOWN";
+    });
+
+    function draw() {
+      if (!gameRunning) return; 
+
+      ctx.fillStyle = "#fff5e1";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // hoof prints
+      ctx.fillStyle = "brown";
+      hoofs.forEach(h => ctx.fillRect(h.x + 8, h.y + 8, 4, 4));
+
+      // horse
+      ctx.font = "22px Arial";
+      ctx.fillText("🐴", horse.x + 2, horse.y + 18);
+
+      // heart
+      ctx.font = "18px Arial";
+      ctx.fillText("❤️", heart.x + 2, heart.y + 16);
+
+      // movement
+      let horseX = horse.x;
+      let horseY = horse.y;
+      if (direction === "LEFT") horseX -= box;
+      if (direction === "UP") horseY -= box;
+      if (direction === "RIGHT") horseX += box;
+      if (direction === "DOWN") horseY += box;
+
+      // eat heart
+      if (horseX === heart.x && horseY === heart.y) {
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+        heart = {
+          x: Math.floor(Math.random() * 19) * box,
+          y: Math.floor(Math.random() * 19) * box,
+        };
+      } else {
+        hoofs.push({ x: horse.x, y: horse.y });
+        if (hoofs.length > score * 3) hoofs.shift();
+      }
+
+      // collision check
+      if (
+        horseX < 0 ||
+        horseY < 0 ||
+        horseX >= canvas.width ||
+        horseY >= canvas.height
+      ) {
+        stopGame();
+        ctx.fillStyle = "black";
+        ctx.font = "28px Arial";
+        ctx.fillText("Game Over! ❤️ Score: " + score, 60, 200);
+        return;
+      }
+
+      horse = { x: horseX, y: horseY };
+    }
+
+    function startGame() {
+      initGame();
+      gameRunning = true;
+      document.getElementById("startControls").style.display = "none";
+      document.getElementById("controls").style.display = "none";
+      clearInterval(gameInterval);
+      gameInterval = setInterval(draw, 400);
+    }
+
+    function stopGame() {
+      gameRunning = false;
+      clearInterval(gameInterval);
+      document.getElementById("controls").style.display = "flex";
+    }
+
+    function restartGame() {
+      stopGame();
+      startGame();
+    }
+  </script>
+</body>
+</html>

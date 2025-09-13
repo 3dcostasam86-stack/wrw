@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #4facfe, #ff6b6b);
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px 40px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      max-width: 500px;
+      animation: popIn 1s ease;
+      z-index: 2;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #ff6b6b;
+    }
+    p {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+      color: #555;
+    }
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .buttons button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 15px;
+      background: #4facfe;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .buttons button:hover {
+      background: #ff6b6b;
+      transform: scale(1.05);
+    }
+    .surprise {
+      display: none;
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+    .balloons span {
+      position: absolute;
+      bottom: -150px;
+      display: block;
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      animation: floatUp 6s linear infinite;
+      box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      50% { opacity: 1; transform: translateY(-55vh) scale(1.1); }
+      100% { transform: translateY(-110vh) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Happy Birthday, RAQUUUUUUUUUUU 🎂</h1>
+    <p>HEY HERES SOMETHING I MADE FOR YOU ❤️</p>
+    <p>May this year bring you endless happiness and love from me HEHEHEHEHEHEHE!</p>
+
+    <div class="buttons">
+            <button onclick="window.location.href='letter.html'">💌 ummmm</button>
+      <button onclick="randomMessage()">Random Message ✨</button>
+                  <button onclick="changeColor()">Change Colors 🌈</button>
+      <button onclick="window.location.href='bdayceleb.html'">Birthday Celeb With Me ;(</button>
+      <button onclick="window.location.href='click-me.html'">Click Me 💖</button>
+      <button onclick="window.location.href='quiz.html'">💡 Quiz Time</button>
+            <button onclick="window.location.href='game-menu.html'">Go to Game Menu</button>
+
+
+    </div>
+
+    <div class="surprise" id="surprise">🎉 Surprise! I love you more than words can say 💕</div>
+  </div>
+
+  <div class="balloons">
+    <span style="left: 10%; animation-delay: 0s; background:#ff6b6b;"></span>
+    <span style="left: 25%; animation-delay: 1.5s; background:#ffd93d;"></span>
+    <span style="left: 40%; animation-delay: 3s; background:#6bcb77;"></span>
+    <span style="left: 60%; animation-delay: 2s; background:#4d96ff;"></span>
+    <span style="left: 75%; animation-delay: 4s; background:#f67280;"></span>
+    <span style="left: 90%; animation-delay: 2.5s; background:#ff9ff3;"></span>
+  </div>
+
+  <script>
+    function showSurprise() {
+      document.getElementById("surprise").style.display = "block";
+    }
+    function changeColor() {
+      document.body.style.background = `linear-gradient(135deg, ${getRandomColor()}, ${getRandomColor()})`;
+    }
+    function randomMessage() {
+      const messages = [
+        "HEY HEY HEY BABY GORILA 🌟",
+        "HAPPY BIRTHDAY MWAH MWAH MWAH MWAH 💖",
+        "MARRY ME PLSS ",
+        "YOure the BEST GIRFRAND IN THE WORLD☀️",
+        "UMM BOOBS PLSSSSS PLS PLS PLS PLSS 🥰"
+      ];
+      alert(messages[Math.floor(Math.random() * messages.length)]);
+    }
+    function getRandomColor() {
+      const letters = "0123456789ABCDEF";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+  </script>
+  <!-- Hidden Sushi Easter Egg -->
+<div style="margin-top:50px; text-align:center;">
+  <input 
+    id="sushiInput" 
+    type="text" 
+    placeholder="(TYPE 'SUSHI' here and hit enter)" 
+    style="opacity:0.3; padding:8px; border-radius:5px; border:none; text-align:center;"
+  />
+  <p id="sushiMsg" style="color:pink; font-size:18px; display:none; margin-top:10px;"></p>
+</div>
+
+<script>
+  const sushiInput = document.getElementById("sushiInput");
+  const sushiMsg = document.getElementById("sushiMsg");
+
+  sushiInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      if (sushiInput.value.trim().toUpperCase() === "SUSHI") {
+        sushiMsg.innerText = "HERES SOME SUSHI 🍣 COZ IDK HOW TO MAKE :DDD";
+        sushiMsg.style.display = "block";
+        setTimeout(() => {
+          window.location.href = "https://www.youtube.com/watch?v=joweUxpHaqc"; // Sushi video
+        }, 2000); // waits 2s before redirect
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

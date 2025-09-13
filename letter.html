@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Book</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #f9f3e7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .book {
+      width: 600px;
+      height: 700px;
+      perspective: 2000px;
+      position: relative;
+    }
+
+    .cover, .page {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 1s ease-in-out;
+      backface-visibility: hidden;
+    }
+
+    .cover {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      flex-direction: column;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .cover h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .page {
+      padding: 25px;
+      box-sizing: border-box;
+      flex-direction: column;
+      justify-content: space-between;
+      display: none;
+    }
+
+    .text {
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    button {
+      background: #ff69b4;
+      border: none;
+      padding: 10px 18px;
+      color: white;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 10px;
+      display: none; /* shown after typing */
+    }
+
+    .show {
+      display: flex !important;
+    }
+
+    /* Book opening animation */
+    .open .cover {
+      transform: rotateY(-180deg);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="book" id="book">
+    <!-- Cover -->
+    <div class="cover" id="cover">
+      <h1>📖 i have a few words for u..</h1>
+      <p>(Click to Open)</p>
+    </div>
+
+    <!-- Page content -->
+    <div class="page" id="page">
+      <div id="text" class="text"></div>
+      <div class="nav">
+        <button id="backBtn" onclick="prevPage()">⬅ Back</button>
+        <button id="nextBtn" onclick="nextPage()">Next ➡</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const pages = [
+      "HAPPY BIRTHDAY BABY I JUST WANTED TO SAY THANK TOU FOR EVERYTHING UVE DONE FOR ME as on around this time we met 7 months ago we've been tru alot of stuff Altough we've had our ups and downs THANK YOU SO MUCH FOR EVRYTHING UVE DONE TO ME I REALLY LOVE YOU SO SO SO MUCH UR THE BEST GIRLFRAND EVER ily<3 mwah mwah mwah mwah mwah mwah. Everytime I get angry u prolly think I get angry for no reason and i act so rude to you (im really sorry )😭😭😭😭 I didnt mean to hurt u but ill try my best again (sorry) .💔💔 I just get worried and insecure as coz I dont trust ur MONSTERS 🤬🤬🤬 but after all that I have to trust you and I really do, its just them annoying people,,, May god bless u today and everyday until the inevitable death along side with me 🥹🥹. Also may god blast u too fatty eat alot today I wanna see em kilograms build up in u 😈😈😈😈 . Everytime u eat I love that it feels like ur contributing to ur baby fat and that makes me happy for some reason I just feel like eating u idk (im weird) 😿",
+      "But i really like it, trust me I get straight up mad when im not with u and I think of ur baby fat.. pls no sad abt not being slim I like ur body num num num milk 😍😍breast milk when (nvm sorry) ummmm. Everytime u msg me at 10 I get so excited that after a long day my hardworking baby comes and  MSGES ME prioritises me 😿😿😿😿 mwah mwah every single notif I get i hope its u i just miss u in this distance 😭😭😭😭no matter the situation ill always make sure my replies r asap to u no mattter WHAT THE situation is (coz idc) bruv im gay (nvm cringe) but wvt I miss u so much, I wish we could meet but no, this all i can do for you 😭😭😭 (sorry.) Pls dont think And compare urself to anyone Ur EVERYTHING AND PERFECTION TO ME NO CHANGE UR APPEARANCE 🤬🤬🤬🤬 Frick em 1 MONTH SABOTAGing GIRLS who used to like me (idc abt em) I love you only u and u and u 👅👅👅👅👅btw milk pls 🍼🍼(nvm) ok so guess what ur hairline hmm tickles my nerves so much I get freaky idk y (weird again sorry) but it looks so cute on u😍😍",
+      "Ur the hottest cutest sexiest most beautiful in my eyes from this world 😍😍😍😍😍😍😍😍😍😍😍😍😍😍😍🥵🥵🥵🥵🥵pls no leave me pls pls pls 😭😭😭 every outfit suits u but trust me when u remove them theres an outfit that triggers my blood flow that inculcated my tree trunk to expand 💦💦💦 😈😈🥴🥴🥴also pls no get sad that I get these marks its just i study and study somehow, BUT I plan to help u in everyday coz ik ur smart u just dk that ur smart, u dumb niga 😡😡😡😡😡 pls ask me any doubt ill try to help u coz ur my baby 🥴🥴🥴🥴 no flowers no chocolates today for u from me( am sorry ) I wish I could kiss you now and tell u that ur the best girlfriend ever (g bsf too if u dont think so ur not 😡😿)  I lub all ur intentions with me, altough,,, I get angry with u everytime and for everything, but its just am alone and I want ur attention uk (but nvm ), I lub u Hehe 😈 I wish we could ever meet soon y go london 😿 I wanna cuddle u now n put u to sleep now b4 u meet ur others friends who ur gonna enjoy with 😒😒😒😒",
+      "MARRY ME NOW B4 ALL THOSE GIRLS TOUCH U TODAY EVENING 😭😒😭😒😭😒😭😭😭😭😭😭 I WISH I Could meet u and give lots of gifts but (sorry) Ur eyes, ur voice, ur hair absolutely turns on me ngl 😭😭😭I always get hard around ur presence maybe coz u mean so much to me and only coz ur the only  there for me. hope that excits u tho 😐😐 Coz its ur toygun and it stands for ur presence without ur command 😡 also all that hair ah its prolly every boys dream tbh 😭😭😭😭 im so lucky to have uuuuuu and the beauty that u posses needs more then the entire syllabus of psychology in this known world to prove y ur so attractive 😭😭😍😍😍😍😍 never in my life would I expect such an amazing best friend like you 😭🧡🧡 HAPPY BIRTHDAY RAQUEL ONCE AGAIN I wanna carry u, push u on swings, cover u in the rain, comfort u during thunders stand by u in all ur journeys but we cant now 😭😭😭😭😭 ALSO DO WELL FOR BOARDS I WANT U TO SCORE A HIGH PERCENTAGE N MAKE UR MOM PROUD (FORGET ME) U got this idc what u say atleast its me who believes in u bruh",
+      "MISS RAQUEL MARIELLA DA CRUZ BARRETO MY QUEEN MY 👑 MY BABY I HOPE Our kids grow up just like you and inherit ur universally unique traits except(domninace over the opposite gender 💔💔💔) all the ConSPIRARIES about blackholes TO WHITE HOLES and to EVERY THEORICAl theories ARENT PROVED TO BE TRUE except when it comes to ur cosmic level beauty (nvm i messed up spatially here 🥀😭🥀) ur the only girl whose been there for me whenever and everyday 😭😭😭 I remember u tried setting me up with random discord users 😭 finding reasons to get jealous and all huh 😡😡😡 every day u woke up for me during vacation so cute 😍😍 lazy ah gorilla waking up early like a early bird 🥵😍😭🥵🎂😍🎉😭🎂🥵😭😍OH YS MY GORRILLA HOW COULD I FORGET UR IMAGINATIVE FEATURes of a 🦍🦍🦍🦍🦍🦍ofc. HEHAHHEHAHEHAHEHAHA I wanna sleep on u baby gorila.😍🦍😍🦍🦍😍🦍😍🦍😍 awwww so cute eixjszjzjsjzskwk hairy puh like one 😼 whatever I always think abt u during school tuitions while studying everyday 😭😭👑🥴 waiting to get married hehe", 
+      "every single day I remember how we tried out new games in may. How me met over 4 times in the span of 7 months everything was worth it with u . The last minute plans all the way to most fantasy dropping kiss u gave me on my birthday 😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭. It felt like I drowned into the sweet candy bloodpool of ur heart 💙💙💙💙💙💙💙. the things we used to do as bsfs b4 dating were so memorable. I swear no one else has giving me such as joy as u have 😍🎁. Hope to meet soon baby in db or wherever possible I really hope u have great too day today. just dont get me with those faggots of urs who like you 😡😡😡😡.I hope to see you extremely happy on your birthday coz u deserve to be unlike me in every way 😭😍😭😍😭😍😭. I remember u helped me in portuguese for my reading skills. omg I was so happy when u gave me a readymade topic that was made all for me 💘😭💘😭💘😭💘😭💘. Ur so cute when ur sometimes angry and all( tbh) . But sometimes u just dominate me bruh 😐😐😐.",
+      "for all those calls ..... from the very beginning of the call till the very end I swear I would act nonchalant (sorry for that) but ur voice was so calming and jaw dropping to me, id listen to ur rants over anything and anyone's annoying voice. every comfort message u gave me felt like a blessing dropped from heaven coz no one listens to me 😭😭😭 except u my baby, my love.💘😍 from friends to secret cousins to best friends to lovers was a crazy journey with you till this present moment 🎉. Certainly the best qualities of a girlfriend r in u. UR LIKE NO OTHER GIRL TO ME. THE MOST LOYAL, GOD LOVING GIRL OF  ALL TIME (THE GOAT) AND OFC Mmy gorillllaaaaaa 😍😍😍😍 THE day I fell in love with u was the day I saw the gates of heaven open and guide me to a blossom filled garden of the most beautiful flowers one could posses (yes you) the prettiest among all the flowers and withers is u my love 💗😭. Ur always understanding towards , u always come to me for ur problems on anything. I really like how u value me out of all.",
+      "and FINALy i want to shu all ur fears away from ur life.I I wanna go talk to u everyday. call u everyday. spend the rest of my life with u eternally forever and ever. have sex with you (hehehehehe)  UR EVERYTHING TO ME I SWEAR NO ONE GETS BETTER THEN THIS. AND IF U THINK SOMEONE does, WELL GUESS WHAT, ITS ONLY GOING TO BE YOU MY LOVE ONLY N ONLY YOUUUUUUUUUUUU. THE MOST SWEETEST, CARING, LOVING, GUIDING( LAzy sometimes), SEXIEST, HOTTEST, PRETTIEST, MOST GORILA POSSED AND THE BEST EVER EVER EVER EVER EVER GIRL IN THIS ENTIRE MULTIVERSE OF LIFE.",
+      " I love YOU (times infinity)   \n\n\n\n                       have a great day baby. mgbu for everything and guide u in everything \n\n\n\n\n\n                            UR horsey jenny (mwahhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)"
+
+     
+
+    ];
+
+    let currentPage = 0;
+    let typingSpeed = 1;
+    let isTyping = false;
+
+    const book = document.getElementById("book");
+    const cover = document.getElementById("cover");
+    const pageEl = document.getElementById("page");
+    const textEl = document.getElementById("text");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    cover.addEventListener("click", () => {
+      book.classList.add("open");
+      setTimeout(() => {
+        cover.style.display = "none";
+        pageEl.style.display = "flex";
+        currentPage = 0;
+        typePage();
+      }, 1000); // after book opens
+    });
+
+    function typePage() {
+      textEl.textContent = "";
+      backBtn.style.display = "none";
+      nextBtn.style.display = "none";
+
+      let i = 0;
+      isTyping = true;
+      const interval = setInterval(() => {
+        if (i < pages[currentPage].length) {
+          textEl.textContent += pages[currentPage][i];
+          i++;
+        } else {
+          clearInterval(interval);
+          isTyping = false;
+          if (currentPage > 0) backBtn.style.display = "inline-block";
+          nextBtn.style.display = "inline-block";
+        }
+      }, typingSpeed);
+    }
+
+    function nextPage() {
+      if (isTyping) return;
+      if (currentPage < pages.length - 1) {
+        currentPage++;
+        typePage();
+      } else {
+        // last page → close book
+        pageEl.style.display = "none";
+        cover.style.display = "flex";
+        book.classList.remove("open");
+      }
+    }
+
+    function prevPage() {
+      if (isTyping) return;
+      if (currentPage > 0) {
+        currentPage--;
+        typePage();
+      } else {
+        // back to cover
+        pageEl.style.display = "none";
+        cover.style.display = "flex";
+        book.classList.remove("open");
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audi Racing Simple</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    canvas {
+      background: #222;
+      border: 3px solid white;
+      display: block;
+    }
+    #controls, #startControls {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+    #controls { display: none; }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4facfe;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #ff6b6b;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="300" height="500" ></canvas>
+
+  <div id="startControls">
+    <button onclick="startGame()">Start ▶</button>
+    <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+  </div>
+
+  <div id="controls">
+    <button onclick="restartGame()">Restart 🔄</button>
+    <button onclick="window.location.href='game-menu.html'">Back to Menu 🎮</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let car = { x: 130, y: 420, w: 40, h: 60 };
+    let obstacles = [];
+    let score = 0;
+    let gameOver = false;
+
+    function drawCar() {
+      ctx.fillStyle = "red";
+      ctx.fillRect(car.x, car.y, car.w, car.h);
+      ctx.fillStyle = "white";
+      ctx.fillText("Audi", car.x + 5, car.y + 35);
+    }
+
+    function drawObstacles() {
+      ctx.fillStyle = "yellow";
+      for (let obs of obstacles) {
+        ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+      }
+    }
+
+    function updateObstacles() {
+      for (let obs of obstacles) {
+        obs.y += 2; // nice and slow
+      }
+      obstacles = obstacles.filter(obs => obs.y < canvas.height);
+
+      if (Math.random() < 0.01) {
+        let x = Math.random() * (canvas.width - 40);
+        obstacles.push({ x, y: -60, w: 40, h: 60 });
+      }
+    }
+
+    function checkCollision() {
+      for (let obs of obstacles) {
+        if (
+          car.x < obs.x + obs.w &&
+          car.x + car.w > obs.x &&
+          car.y < obs.y + obs.h &&
+          car.y + car.h > obs.y
+        ) {
+          gameOver = true;
+        }
+      }
+    }
+
+    function drawScore() {
+      ctx.fillStyle = "white";
+      ctx.font = "16px Arial";
+      ctx.fillText("Score: " + score, 10, 20);
+    }
+
+    function gameLoop() {
+
+      if (!gameRunning) return;
+
+      if (gameOver) {
+        ctx.fillStyle = "white";
+        ctx.font = "24px Arial";
+        ctx.fillText("Game Over! Score: " + score, 40, 250);
+        document.getElementById("controls").style.display = "flex";
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawCar();
+      drawObstacles();
+      updateObstacles();
+      checkCollision();
+      drawScore();
+      score++;
+      requestAnimationFrame(gameLoop);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" && car.x > 0) {
+        car.x -= 20;
+      } else if (e.key === "ArrowRight" && car.x < canvas.width - car.w) {
+        car.x += 20;
+      }
+    });
+
+    function restartGame() {
+      car.x = 130;
+      obstacles = [];
+      score = 0;
+      gameOver = false;
+      document.getElementById("controls").style.display = "none";
+      gameLoop();
+    }
+
+        function startGame() {
+      car.x = 130;
+      obstacles = [];
+      score = 0;
+      gameOver = false;
+      gameRunning = true;
+      document.getElementById("startControls").style.display = "none";
+      document.getElementById("controls").style.display = "none";
+      gameLoop();
+    }
+
+    function stopGame() {
+      gameRunning = false;
+      ctx.fillStyle = "white";
+      ctx.font = "24px Arial";
+      ctx.fillText("Game Stopped!", 70, 250);
+      document.getElementById("controls").style.display = "flex";
+    }
+
+
+
+
+  </script>
+</body>
+</html>
+

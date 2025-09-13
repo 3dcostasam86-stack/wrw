@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Raquel</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #ffe6f0, #fff);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #444;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      color: #ff4081;
+      text-shadow: 2px 2px #fff;
+      margin-bottom: 30px;
+    }
+
+    .main {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* Cake (multi-layer) */
+    .cake {
+      position: relative;
+      width: 220px;
+      height: 120px;
+      background: #ffb347;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .cake::before {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 40px;
+      background: #ff8c94;
+      border-radius: 50%;
+      top: -20px;
+      left: -10px;
+      z-index: -1;
+    }
+    .layer {
+      position: absolute;
+      width: 180px;
+      height: 60px;
+      background: #ffd3b6;
+      border-radius: 0 0 15px 15px;
+      left: 20px;
+      top: -60px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .layer::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 30px;
+      background: #ffaaa5;
+      border-radius: 50%;
+      top: -15px;
+      left: -10px;
+    }
+
+    /* Candles */
+    .candle {
+      position: absolute;
+      width: 18px;
+      height: 60px;
+      background: #fff;
+      top: -110px;
+      border-radius: 5px;
+    }
+    .candle:nth-child(1) { left: 50px; }
+    .candle:nth-child(2) { left: 100px; }
+    .candle:nth-child(3) { left: 150px; }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 4px;
+      width: 10px;
+      height: 20px;
+      background: radial-gradient(circle, #ff0, #ff8c00);
+      border-radius: 50%;
+      animation: flicker 0.25s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(1.2); opacity: 0.7; }
+    }
+
+    /* Decorations circle */
+    .decor-circle {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .decor {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+    }
+
+    .flower {
+      background: radial-gradient(circle, pink, #ff4081);
+      border-radius: 50%;
+      position: relative;
+    }
+    .flower::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: yellow;
+      border-radius: 50%;
+      top: 20px;
+      left: 20px;
+    }
+
+    .gift {
+      background: #40c4ff;
+      position: relative;
+    }
+    .gift::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 10px;
+      background: #fff;
+      top: 25px;
+    }
+    .gift::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 100%;
+      background: #fff;
+      left: 25px;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 50px;
+      height: 70px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: float 8s ease-in-out infinite;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 50px;
+      background: #333;
+      top: 70px;
+      left: 24px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+  <h2>Since we cannot celebrate our birthday together ;((</h2>
+  <h1>🎉 Happy Birthday Raquel 🎉</h1>
+
+  <div class="main">
+    <!-- Cake -->
+    <div class="cake">
+      <div class="layer"></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+
+    <!-- Flowers & gifts evenly spaced -->
+    <div class="decor-circle" id="decorCircle"></div>
+  </div>
+
+  <!-- Balloons floating -->
+  <div class="balloon" style="left:5%; background: radial-gradient(circle, #fff, #ff4081); animation-delay:0s;"></div>
+  <div class="balloon" style="left:15%; background: radial-gradient(circle, #fff, #40c4ff); animation-delay:2s;"></div>
+  <div class="balloon" style="left:85%; background: radial-gradient(circle, #fff, #76ff03); animation-delay:1s;"></div>
+  <div class="balloon" style="left:95%; background: radial-gradient(circle, #fff, #ffeb3b); animation-delay:3s;"></div>
+  <div class="balloon" style="left:10%; background: radial-gradient(circle, #fff, #e040fb); animation-delay:4s;"></div>
+  <div class="balloon" style="left:90%; background: radial-gradient(circle, #fff, #f44336); animation-delay:5s;"></div>
+
+  <script>
+    // Generate many flowers and gifts around in circle
+    const circle = document.getElementById("decorCircle");
+    const total = 24; // number of decorations
+    for (let i = 0; i < total; i++) {
+      const angle = (i / total) * 2 * Math.PI;
+      const x = 300 * Math.cos(angle);
+      const y = 300 * Math.sin(angle);
+      const decor = document.createElement("div");
+      decor.classList.add("decor");
+      if (i % 2 === 0) decor.classList.add("flower");
+      else decor.classList.add("gift");
+      decor.style.left = `${350 + x}px`;
+      decor.style.top = `${350 + y}px`;
+      circle.appendChild(decor);
+    }
+  </script>
+</body>
+</html>
+
